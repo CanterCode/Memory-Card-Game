@@ -57,6 +57,7 @@ updateScore();
 function checkMatch() {
     const [card1, card2] = flippedCards;
     attempts++;
+    updateScore();
     
     if (card1.dataset.icon === card2.dataset.icon) {
         flippedCards = [];
@@ -82,7 +83,7 @@ restartBtn.addEventListener('click', () => {
     createBoard();
 });
 
-function checkWIN () {
+function checkWin () {
     const allFlipped = [...document.querySelectorAll('.card')].every(card => card.classList.contains('flipped'));
     
     if (allFlipped) {
